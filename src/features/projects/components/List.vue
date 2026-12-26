@@ -18,7 +18,7 @@ const classes = computed(() => {
   <div :class="classes">
     <h3 v-if="props.title" class="list-title">{{ props.title }}</h3>
     <ul class="list-items">
-      <li v-for="item in props.items" :key="item" class="list-item" v-html="item"></li>
+      <li v-for="item in props.items" :key="item" class="list-item">{{ item }}</li>
     </ul>
   </div>
 </template>

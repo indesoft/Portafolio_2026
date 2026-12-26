@@ -19,9 +19,9 @@ const classes = computed(() => {
 <template>
   <div :class="classes" v-if="props.title">
     <h3 class="text-title">{{ props.title }}</h3>
-    <p class="text-content" v-html="props.text"></p>
+    <p class="text-content">{{ props.text }}</p>
   </div>
-  <p v-else class="text" v-html="props.text"></p>
+  <p v-else class="text">{{ props.text }}</p>
 </template>
 
 <style scoped lang="scss">

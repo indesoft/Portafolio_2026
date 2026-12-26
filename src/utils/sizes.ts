@@ -51,9 +51,11 @@ class Sizes extends EventEmitter<{
     // Observe the document element for size changes
     this.resizeObserver.observe(document.documentElement);
 
-    window.addEventListener("visibilitychange", this.visibilityChange.bind(this));
+    window.addEventListener("visibilitychange", this.boundVisibilityChange);
     this.resize();
   }
+
+  private boundVisibilityChange = this.visibilityChange.bind(this);
 
   visibilityChange() {
     this.visible = document.visibilityState === "visible";
@@ -102,7 +104,7 @@ class Sizes extends EventEmitter<{
       this.resizeObserver.disconnect();
       this.resizeObserver = null;
     }
-    window.removeEventListener("visibilitychange", this.visibilityChange.bind(this));
+    window.removeEventListener("visibilitychange", this.boundVisibilityChange);
   }
 }
 
