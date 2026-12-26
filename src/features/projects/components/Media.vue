@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, onMounted, watchEffect } from "vue";
+import { computed, ref, onMounted, onUnmounted, watchEffect } from "vue";
 import gsap from "gsap";
 import Notch from "../../../components/Notch.vue";
 
@@ -47,8 +47,33 @@ watchEffect(async (onInvalidate) => {
   });
 });
 
+let videoObserver: IntersectionObserver | null = null;
+
 onMounted(async () => {
   isMounted.value = true;
+  if (props.type === "video" && mediaRef.value instanceof HTMLVideoElement) {
+    const videoEl = mediaRef.value;
+    videoObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            videoEl.play().catch(() => {});
+          } else {
+            videoEl.pause();
+          }
+        }
+      },
+      { threshold: 0.15 }
+    );
+    videoObserver.observe(videoEl);
+  }
+});
+
+onUnmounted(() => {
+  if (videoObserver) {
+    videoObserver.disconnect();
+    videoObserver = null;
+  }
 });
 </script>
 
@@ -67,11 +92,10 @@ onMounted(async () => {
       <video
         v-else
         :src="props.src"
-        autoplay
         muted
         loop
         playsinline
-        preload="metadata"
+        preload="none"
         class="project-media-video"
         ref="mediaRef"
       >
