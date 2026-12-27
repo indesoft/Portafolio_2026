@@ -15,6 +15,7 @@ import type { MusicTrack } from "../types";
 const backgroundMusic = new Howl({
   src: ["/buffalo-soldier.mp3"],
   html5: true, // Crucial para archivos largos
+  preload: false,
   loop: true,
   volume: 0,
 });

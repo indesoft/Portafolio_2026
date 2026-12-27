@@ -55,11 +55,11 @@ const tick = () => {
 
 const destroy = () => {
   gsap.ticker.remove(tick);
-  //geometry?.dispose();
-  //geometry = null;
-  //material?.dispose();
-  //material = null;
-  //mesh = null;
+  geometry?.dispose();
+  geometry = null;
+  material?.dispose();
+  material = null;
+  mesh = null;
 };
 
 export const gridFloor = { init, destroy, getMesh: () => mesh, uniforms };
